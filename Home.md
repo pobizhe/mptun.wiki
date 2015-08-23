@@ -12,6 +12,10 @@ Ncat: Connection from 180.76.76.76.
 Ncat: Connection from 180.76.76.76:55931.
 mptun : mptun.c
 ......
+ncat -vv 180.76.76.76 8096 < .bash_profile
+Ncat: Connected to 180.76.76.76:8096.
+Ncat: 433 bytes sent, 0 bytes received in 0.01 seconds.
+......
 $ sudo ./mptun -i tun1 -p 8096 -v 10.0.1.2 -t 10.0.1.1 -k Testtest
 $ ifconfig tun1
 tun1: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 1500
@@ -35,6 +39,12 @@ ncat -v 142.120.21.30 8096 < Makefile
 Ncat: Version 6.47 ( http://nmap.org/ncat )
 Ncat: Connected to 142.120.21.30:8096.
 Ncat: 57 bytes sent, 0 bytes received in 0.01 seconds.
+$ ncat -vvl 192.168.zz.101 8096
+Ncat: Listening on 192.168.zz.101:8096
+Ncat: Connection from 142.120.21.30.
+Ncat: Connection from 142.120.21.30:39584.
+......
+NCAT DEBUG: Closing connection.
 $ sudo ./mptun -i tun0 -p 8096 -v 10.0.1.1 -t 10.0.1.2 -k Testtest -r 142.120.21.30 -l 192.168.zz.101
 $ ifconfig utun0
 utun0: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1380
