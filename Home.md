@@ -12,7 +12,7 @@ Ncat: Connection from 180.76.76.76.
 Ncat: Connection from 180.76.76.76:55931.
 mptun : mptun.c
 ......
-ncat -vv 180.76.76.76 8096 < .bash_profile
+$ ncat -vv 180.76.76.76 8096 < .bash_profile
 Ncat: Connected to 180.76.76.76:8096.
 Ncat: 433 bytes sent, 0 bytes received in 0.01 seconds.
 ......
